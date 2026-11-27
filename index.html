@@ -111,6 +111,34 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 .memory-expense-heading span:last-child{color:var(--primary)}
 .memory-expense-row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0;color:var(--text)}
 .memory-expense-row span:last-child{font-variant-numeric:tabular-nums;white-space:nowrap}
+.care-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.care-form label{font-size:12px;color:var(--text-light);display:grid;gap:4px}
+.care-form input,.care-form select{min-width:0;width:100%;padding:10px;border:1px solid var(--border);border-radius:8px;background:#fff;color:var(--text);font:inherit}
+.care-form .wide{grid-column:1/-1}
+.care-form button{grid-column:1/-1}
+.care-entry{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--border)}
+.care-entry:last-child{border-bottom:0}
+.care-entry strong{font-size:14px;color:var(--dark)}
+.care-entry p{font-size:12px;color:var(--text-light);overflow-wrap:anywhere;white-space:pre-wrap}
+.care-delete{border:0;background:none;color:var(--accent);padding:6px;cursor:pointer}
+.care-empty{font-size:13px;color:var(--text-light);padding:12px 0}
+.care-link{border:0;background:none;color:var(--primary);cursor:pointer;padding:8px 0;font-size:13px}
+.care-alert{border-left:4px solid #dc2626;background:#fff5f5;padding:14px 16px}
+.care-alert h2{font-size:15px;color:#991b1b;margin-bottom:8px}
+.care-alert p{font-size:13px;margin:6px 0}
+.care-alert a{font-size:12px;color:#991b1b}
+.plan-heading{font-size:17px;color:var(--dark);margin:22px 0 8px}
+.plan-note{font-size:12px;color:var(--text-light);margin-bottom:12px}
+.plan-stage,.plan-topic{background:var(--card);border:1px solid var(--border);border-radius:8px;margin-bottom:8px;overflow:hidden}
+.plan-stage.current{border-left:4px solid var(--success)}
+.plan-stage summary,.plan-topic summary{cursor:pointer;padding:12px 14px;font-size:14px;font-weight:700;color:var(--dark)}
+.plan-stage summary span{font-size:11px;font-weight:400;color:var(--text-light);margin-left:5px}
+.plan-body{padding:0 14px 14px;font-size:13px;line-height:1.75}
+.plan-body h4{font-size:13px;color:var(--dark);margin:10px 0 4px}
+.plan-body ul{padding-left:18px}
+.plan-body li{margin:4px 0}
+.plan-sources{margin-top:10px;font-size:12px;line-height:1.7}
+.plan-sources a{color:var(--primary);margin-right:10px;overflow-wrap:anywhere}
 
 /* ===== Timeline ===== */
 .timeline{position:relative;padding-left:28px}
@@ -281,7 +309,7 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   z-index:200;align-items:center;justify-content:center;padding:20px}
 .modal-overlay.active{display:flex}
 .modal{background:var(--card);border-radius:var(--radius);padding:24px;
-  width:100%;max-width:380px;box-shadow:var(--shadow-lg);animation:fadeIn .2s}
+  width:100%;max-width:380px;max-height:calc(100dvh - 40px);overflow-y:auto;box-shadow:var(--shadow-lg);animation:fadeIn .2s}
 .modal h2{font-size:18px;font-weight:700;color:var(--dark);margin-bottom:16px;text-align:center}
 .form-group{margin-bottom:16px}
 .form-group label{display:block;font-size:13px;font-weight:600;color:var(--text);margin-bottom:6px}
@@ -354,8 +382,8 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 <!-- ===== Tab 1: Home / Pregnancy Dashboard ===== -->
 <div class="page active" id="page-home">
   <div class="page-header">
-    <h1>👶 孕产与新生儿准备</h1>
-    <p>从现在到产后，一步一步安心准备</p>
+    <h1>👶 宝宝与妈妈</h1>
+    <p>新生儿照护 · 产后恢复</p>
   </div>
 
   <div class="countdown-grid">
@@ -413,20 +441,27 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 <!-- ===== Tab 2: Timeline ===== -->
 <div class="page" id="page-timeline">
   <div class="page-header">
-    <h1>📅 孕产照护计划</h1>
-    <p>从孕中后期到宝宝 6 个月</p>
+    <h1>📅 育儿与产后计划</h1>
+    <p>宝宝成长与妈妈恢复的重要节点</p>
   </div>
-  <div class="timeline" id="timeline-container"></div>
-  <div class="disclaimer">⚕️ 产检时间为一般性建议，具体安排请遵医嘱</div>
+  <div class="card care-alert">
+    <h2>🚨 紧急情况：立即就医</h2>
+    <p><strong>宝宝：</strong>呼吸困难、嘴唇发青、难以唤醒或抽搐，请立即急救；未满 3 个月体温达到或超过 38°C，请立即就医。</p>
+    <p><strong>妈妈：</strong>一小时浸透一片或更多卫生巾、胸痛或呼吸困难、持续剧烈头痛或视物异常、发热、单侧腿肿痛，或有伤害自己或宝宝的想法，应立即就医。</p>
+    <a href="https://www.cdc.gov/hearher/maternal-warning-signs/index.html" target="_blank" rel="noopener noreferrer">查看 CDC 产妇紧急警示 ↗</a>
+  </div>
+  <div id="timeline-container"></div>
+  <div class="disclaimer">⚕️ 内容不替代诊断；早产、低出生体重、疾病或特殊分娩情况需采用医生的个体方案。</div>
 </div>
 
 <!-- ===== Tab 3: Checklist ===== -->
 <div class="page" id="page-checklist">
   <div class="page-header">
     <h1>✅ 家庭准备清单</h1>
-    <p>医疗、分娩、恢复与育儿逐项准备</p>
+    <p>产后恢复与新生儿照护逐项跟进</p>
   </div>
   <div id="checklist-container"></div>
+  <button class="care-link" type="button" onclick="showPage('bag')">查看原有用品清单 →</button>
   <div class="disclaimer">⚕️ 本应用仅供参考，具体请以医生建议为准</div>
 </div>
 
@@ -451,6 +486,23 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
   <div class="disclaimer">⚕️ 物品清单仅供参考，请根据医院要求调整</div>
 </div>
 
+<div class="page" id="page-care">
+  <div class="page-header">
+    <h1>📝 日常照护记录</h1>
+    <p>记录宝宝和妈妈的日常变化</p>
+  </div>
+  <div class="card">
+    <form class="care-form" id="care-form">
+      <label>记录类型<select id="care-type" required><option value="喂养">喂养</option><option value="尿布">尿布</option><option value="宝宝体温">宝宝体温</option><option value="宝宝体重">宝宝体重</option><option value="妈妈恢复">妈妈恢复</option><option value="就诊与复查">就诊与复查</option></select></label>
+      <label>时间<input id="care-time" type="datetime-local" required></label>
+      <label class="wide">内容<input id="care-note" type="text" maxlength="200" required placeholder="例如：母乳、配方奶量、尿便情况或体温"></label>
+      <button class="btn btn-primary" type="submit">保存记录</button>
+    </form>
+  </div>
+  <div class="card"><h2 style="font-size:15px;color:var(--dark)">最近记录</h2><div id="care-list"></div></div>
+  <div class="disclaimer">照护记录仅保存在当前设备，不跨设备同步；清除浏览器数据会丢失记录。出现异常请及时咨询医生。</div>
+</div>
+
 <!-- ===== Tab 6: Budget ===== -->
 <div class="page" id="page-budget">
   <div class="page-header">
@@ -464,10 +516,10 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
 <!-- ===== Tab Bar ===== -->
 <nav class="tab-bar">
   <button class="tab-btn active" data-page="home"><span class="tab-icon">🏠</span>首页</button>
-  <button class="tab-btn" data-page="timeline"><span class="tab-icon">📅</span>孕产计划</button>
+  <button class="tab-btn" data-page="timeline"><span class="tab-icon">📅</span>照护计划</button>
   <button class="tab-btn" data-page="checklist"><span class="tab-icon">✅</span>准备清单</button>
   <button class="tab-btn" data-page="knowledge"><span class="tab-icon">📖</span>照护知识</button>
-  <button class="tab-btn" data-page="bag"><span class="tab-icon">🎒</span>待产包</button>
+  <button class="tab-btn" data-page="care"><span class="tab-icon">📝</span>日常记录</button>
   <button class="tab-btn" data-page="budget"><span class="tab-icon">💰</span>家庭预算</button>
 </nav>
 
@@ -484,8 +536,16 @@ body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica N
       <input type="date" id="input-wedding">
     </div>
     <div class="form-group">
-      <label>宝宝出生日期（出生后填写）</label>
+      <label>宝宝出生日期</label>
       <input type="date" id="input-birth">
+    </div>
+    <div class="form-group">
+      <label>出生时间</label>
+      <input type="time" id="input-birth-time">
+    </div>
+    <div class="form-group">
+      <label>宝宝性别</label>
+      <select id="input-baby-sex" style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:8px;font-size:14px"><option value="男">男</option><option value="女">女</option><option value="未填写">未填写</option></select>
     </div>
     <div class="btn-row">
       <button class="btn btn-secondary" onclick="closeSettings()">取消</button>
@@ -520,28 +580,40 @@ const STORAGE_KEY = 'pwg_state';
 const DEFAULT_STATE = {
   lmpDate: '2026-02-14',
   weddingDate: '2026-06-28',
-  babyBirthDate: '',
+  babyBirthDate: '2026-11-16',
+  babyBirthTime: '17:05',
+  babySex: '男',
   checklist: {},
   bag: {},
+  careRecords: {},
   budgetActual: {},
   budgetCustom: {}
 };
+
+function normalizeState(saved) {
+  const merged = { ...DEFAULT_STATE, ...saved };
+  if (!merged.babyBirthDate) merged.babyBirthDate = DEFAULT_STATE.babyBirthDate;
+  if (!merged.babyBirthTime) merged.babyBirthTime = DEFAULT_STATE.babyBirthTime;
+  if (!merged.babySex) merged.babySex = DEFAULT_STATE.babySex;
+  return merged;
+}
 
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
-      return { ...DEFAULT_STATE, ...parsed };
+      return normalizeState(parsed);
     }
   } catch(e) { /* ignore */ }
-  return { ...DEFAULT_STATE };
+  return normalizeState({});
 }
 
 function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   if (_dbRef && !_isRemoteUpdate) {
-    _dbRef.set(state).catch(e => console.warn('Sync error:', e));
+    const { careRecords, ...sharedState } = state;
+    _dbRef.update(sharedState).catch(e => console.warn('Sync error:', e));
   }
 }
 
@@ -588,20 +660,23 @@ function initSync() {
 
     _dbRef.on('value', (snap) => {
       const data = snap.val();
-      if (!data) { _dbRef.set(state); return; }
+      if (!data) { saveState(); return; }
       if (_isRemoteUpdate) return;
-      const remote = JSON.stringify(data);
-      const local = JSON.stringify(state);
+      const { careRecords: remoteCareRecords, ...remoteShared } = data;
+      const { careRecords: localCareRecords, ...localShared } = state;
+      const remote = JSON.stringify(remoteShared);
+      const local = JSON.stringify(localShared);
       if (remote === local) return;
 
       _isRemoteUpdate = true;
-      state = { ...DEFAULT_STATE, ...data };
+      state = normalizeState({ ...remoteShared, careRecords: localCareRecords || {} });
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       renderHome(); renderTimeline(); renderChecklist(); renderKnowledge(); renderBag();
       const focused = document.activeElement;
       if (!focused || focused.tagName !== 'INPUT' || !focused.closest('.budget-row')) {
         renderBudget();
       }
+      renderCareRecords();
       _isRemoteUpdate = false;
     });
   } catch(e) {
@@ -618,6 +693,11 @@ function daysBetween(a, b) {
   const ua = Date.UTC(a.getFullYear(), a.getMonth(), a.getDate());
   const ub = Date.UTC(b.getFullYear(), b.getMonth(), b.getDate());
   return Math.round((ub - ua) / msPerDay);
+}
+
+function parseLocalDate(value) {
+  const parts = value.split('-').map(Number);
+  return new Date(parts[0], parts[1] - 1, parts[2]);
 }
 
 function getEDD(lmp) {
@@ -836,6 +916,41 @@ const ARCHIVE_CHECKLIST_DATA = [
       { id:'l10', label:'保持手机畅通 & 车加满油', tag:'prenatal' },
     ]
   }
+];
+
+const CARE_SOURCES = {
+  feeding: { label:'WHO：婴幼儿喂养', url:'https://www.who.int/news-room/fact-sheets/detail/infant-and-young-child-feeding' },
+  vitamin: { label:'CDC：维生素 D', url:'https://www.cdc.gov/infant-toddler-nutrition/vitamins-minerals/vitamin-d.html' },
+  sleep: { label:'NHS：婴儿安全睡眠', url:'https://www.nhs.uk/baby/caring-for-a-newborn/sudden-infant-death-syndrome-sids/' },
+  nappy: { label:'NHS：换尿布', url:'https://www.nhs.uk/baby/caring-for-a-newborn/how-to-change-your-babys-nappy/' },
+  bath: { label:'NHS：新生儿清洁', url:'https://www.nhs.uk/baby/caring-for-a-newborn/washing-and-bathing-your-baby/' },
+  jaundice: { label:'NHS：新生儿黄疸', url:'https://www.nhs.uk/conditions/jaundice-in-babies/' },
+  recovery: { label:'NHS：产后身体恢复', url:'https://www.nhs.uk/pregnancy/labour-and-birth/your-body/' },
+  warning: { label:'CDC：产妇紧急警示', url:'https://www.cdc.gov/hearher/maternal-warning-signs/index.html' },
+  postnatal: { label:'WHO：产后照护建议', url:'https://www.who.int/news/item/30-03-2022-who-urges-quality-care-for-women-and-newborns-in-critical-first-weeks-after-childbirth' }
+};
+
+const CARE_STAGES = [
+  { start:0, end:3, title:'出生后 0–3 天', baby:['核对出院小结、出生时疫苗、听力和新生儿疾病筛查的完成情况；未完成的向医院确认补做时间。','按饥饿信号昼夜喂养，记录喂养、尿便和精神状态；若叫不醒或吃不进去，立即就医。','留意皮肤和眼白变黄；出生 24 小时内出现黄疸应立即就医。'], mother:['按出院医嘱观察出血、会阴或剖宫产伤口、排尿和体温。','确认出院后的产科联系方法、复诊时间和夜间照护分工。'] },
+  { start:4, end:7, title:'出生后 4–7 天', baby:['确认新生儿访视或出院后儿科随访，核对体重变化、喂养情况及黄疸评估。','记录湿尿布、排便和喂养；尿量明显减少、吃奶差或黄疸加重应尽快联系医生。','脐部沾到尿便时用清水轻洁并擦干；红肿扩散、渗脓或异味需就医。'], mother:['继续观察恶露变化和伤口，乳房红痛伴发热或哺乳困难及时联系医生。','保证饮水、进食和休息，由家人分担换尿布、家务与陪诊。'] },
+  { start:8, end:14, title:'出生后 8–14 天', baby:['向儿科确认体重增长与出院后随访是否达标，未完成的新生儿筛查及时追踪结果。','关注黄疸趋势；黄疸未好转或加重、尿色深或大便灰白时尽快联系医生；嗜睡难唤醒或拒奶立即就医。','检查脐部、尿便及喂养情况；就维生素 D 剂量和喂养方式咨询儿科。'], mother:['观察恶露是否逐渐减少、伤口是否愈合；疼痛加重、恶露异味或发热及时就医。','每天询问妈妈的睡眠和心情；持续低落、焦虑或无法休息时联系医生。','确认产后复查预约，有不适不必等到复查当天。'] },
+  { start:15, end:28, title:'出生后 15–28 天', baby:['按当地儿保要求预约满月体检和疫苗；携带出院小结、筛查结果、喂养及体重记录。','持续按需喂养和安全睡眠；如果黄疸持续，尤其伴灰白便或深色尿，尽快就医。','宝宝清醒时在成人全程看护下短时间趴玩，疲倦或不适即停止。'], mother:['讨论盆底、伤口疼痛、哺乳、避孕和睡眠问题；如有慢性病或妊娠并发症，遵医嘱复查。','与伴侣商定夜间轮班、就诊接送和紧急联系人。'] },
+  { start:29, end:42, title:'出生后 29–42 天', baby:['按当地儿保和预防接种门诊安排体检、疫苗与筛查补做；不要自行套用其他国家时间表。','继续观察体重增长、喂养、尿便和互动反应，有担忧及时咨询儿科。'], mother:['按分娩医院安排完成产后复查，讨论出血、血压、伤口、盆底、情绪和避孕。','运动循序渐进；剖宫产、明显疼痛或并发症者先咨询医生。'] },
+  { start:43, end:90, title:'出生后 6 周至 3 个月', baby:['按当地计划进行儿保和接种，保留体检结果和生长曲线。','继续仰卧、同室不同床的安全睡眠；宝宝清醒时进行看护下趴玩、说话和互动。','未满 3 个月体温达到或超过 38°C 时立即就医，不要仅在家观察。'], mother:['如仍有漏尿、疼痛、出血或情绪困扰，主动复诊，不因超过 6 周而忽略。','产后一年内仍要留意紧急警示；逐步恢复工作或活动时安排可持续的休息与照护。'] },
+  { start:91, end:180, title:'宝宝 3–6 个月', baby:['按儿保计划监测生长和发育，记录翻身、互动及喂养变化；有担忧及时咨询。','开始尝试翻身时停止使用襁褓；每次入睡仍仰卧并保持床面空无软物。','约 6 个月与儿科讨论辅食准备，继续母乳或配方奶喂养。'], mother:['关注睡眠、情绪、乳房和盆底恢复，有持续不适及时寻求支持。','重新评估夜间轮班、返岗和喂养安排。'] },
+  { start:181, end:365, title:'宝宝约 6–12 个月', baby:['在约 6 个月且具备准备信号时逐步引入辅食，注意质地、清洁及防噎；奶仍是重要营养来源。','继续按当地儿保与接种计划随访，观察生长曲线及发育变化。','随着翻身、爬行和探索增多，检查床边、插座、药品、热水和小物件等危险。'], mother:['按自身恢复情况继续关注盆底、心理健康和避孕需求。','建立家人轮流照护和儿科就诊计划。'] }
+];
+
+const CARE_TOPICS = [
+  { title:'🍼 喂养与维生素 D', points:['按宝宝觅食、吸吮等饥饿信号喂养，也关注吞咽和喂后表现。WHO 建议尽可能在前 6 个月纯母乳喂养；无法或不选择母乳时，与儿科讨论合适的配方奶。','配方奶严格按产品说明及医生建议冲调，先洗手、清洁器具，不自行加浓或稀释；剩奶和储存按产品及当地卫生指导处理。','CDC 建议母乳或混合喂养的婴儿从出生后不久每日补充维生素 D 400 IU；纯配方奶宝宝应结合奶量及当地指导向医生确认是否补充，避免重复超量。','体重增长、尿便明显减少、持续拒奶或喂养困难时联系儿科；难唤醒或明显虚弱需立即就医。'], sources:['feeding','vitamin'] },
+  { title:'🌙 安全睡眠与防窒息', points:['每次睡眠仰卧，使用平坦、坚实的独立婴儿床；同室不同床，至少在前 6 个月与照护者同室。','床内不放枕头、松软被褥、围栏垫、玩具或定位枕；避免过热、烟雾，不在沙发或扶手椅上抱着宝宝睡。','安全座椅用于乘车，不作为日常睡眠场所；到达后将宝宝转到合适的平坦睡眠表面。','清醒趴玩必须由成人全程看护；开始尝试翻身时停止包裹双臂的襁褓。'], sources:['sleep'] },
+  { title:'🧷 尿布、脐带与洗澡', points:['尿布湿或脏后及时更换；换前后洗手，用温水或无香精、无酒精的婴儿湿巾轻柔清洁并擦干褶皱。','男宝宝轻洗阴茎和阴囊外部即可，不要强行翻开包皮。','脐部保持清洁干燥；被尿便弄脏时用清水清洁并轻拍擦干。周围皮肤红肿扩散、渗脓、有异味或宝宝发热时就医。','不必每天洗澡；水温温暖不烫、提前备齐用品，任何时候都不要把宝宝单独留在水中。'], sources:['nappy','bath'] },
+  { title:'🌡️ 黄疸、体温与生病', points:['留意皮肤和眼白黄染的变化；不要仅靠肉眼判断胆红素水平，按医院要求复查。','黄疸未减轻或加重、尿色深黄或棕色、大便灰白或陶土色，应尽快联系医生；保留尿布照片或样本供医生查看。','黄疸伴难唤醒、拒奶、发热、呼吸困难或出生 24 小时内出现黄疸，应立即就医。','未满 3 个月体温达到或超过 38°C 应立即就医；呼吸费力、青紫、抽搐、反应差、绿色呕吐或明显脱水也需紧急评估。'], sources:['jaundice'] },
+  { title:'📋 体检、筛查与疫苗', points:['整理出生证明、出院小结、喂养记录、体重和筛查结果，确认听力与新生儿疾病筛查是否完成及如何查询结果。','预约新生儿访视、满月体检及后续儿保；若已经错过，尽快联系出生医院或社区儿保门诊补约。','接种种类和时间以当地预防接种门诊、接种证及医生安排为准；不要把国外日程直接当作国内接种表。','早产、低出生体重、黄疸治疗或其他疾病的随访频率可能不同，按出院医嘱安排。'], sources:['postnatal','jaundice'] },
+  { title:'💬 哭闹、互动与发育', points:['先检查饥饿、尿布、冷热、疲倦和身体不适，轻声说话、拥抱或换照护者；绝不摇晃宝宝。','照护者情绪濒临失控时，将宝宝仰卧放在安全婴儿床内，短暂离开并请可信赖的人接手。','清醒时面对面说话、回应宝宝声音，短时趴玩由成人全程看护；发育差异较大，担忧或失去已获得的能力时联系儿科。'], sources:['bath','sleep'] },
+  { title:'🌿 妈妈：恶露、伤口与身体恢复', points:['恶露一般逐渐减少、颜色变淡；使用卫生巾并勤更换，内置卫生用品的使用时机咨询医生。','会阴或剖宫产伤口按出院医嘱清洁、保持干燥；红肿、渗液、异味或疼痛加重应联系医生。','排尿困难、便秘、漏尿、乳房红痛或发热应咨询医生；不适不要等到常规复查。','根据分娩方式和医生建议逐步活动；产后即使未恢复月经，也可能再次怀孕，可在复查时讨论避孕。'], sources:['recovery','warning'] },
+  { title:'🤝 妈妈情绪与家庭支持', points:['每天主动询问妈妈的心情和睡眠，安排有人接手家务、看护宝宝和陪诊，保障连续休息机会。','持续情绪低落、焦虑、失眠或影响照护时联系产科或心理专业人员；有伤害自己或宝宝的想法应立即就医并由可信赖的人陪伴。','产后一年内出现大量出血、胸痛、呼吸困难、剧烈头痛、视力变化、发热或单侧腿肿痛，应立即就医并告知医护近期分娩。'], sources:['warning','postnatal'] },
+  { title:'🥣 约 6 个月后：辅食与防噎', points:['约 6 个月开始引入安全、营养充足的辅食，同时继续母乳或适龄配方奶；具体开始时机和食物选择结合宝宝准备情况与儿科建议。','从少量、适合吞咽的质地开始，进食时坐稳并由成人全程看护；避免整颗坚果等易噎食物。','1 岁内不喂蜂蜜；未满 1 岁不以普通牛奶替代母乳或配方奶。'], sources:['feeding','vitamin'] }
 ];
 
 const CHECKLIST_DATA = [
@@ -1270,15 +1385,17 @@ const BAG_DATA = {
 const tabBtns = document.querySelectorAll('.tab-btn');
 const pages = document.querySelectorAll('.page');
 
-tabBtns.forEach(btn => {
-  btn.addEventListener('click', () => {
-    const target = btn.dataset.page;
+function showPage(target) {
     tabBtns.forEach(b => b.classList.remove('active'));
     pages.forEach(p => p.classList.remove('active'));
-    btn.classList.add('active');
+    const activeButton = document.querySelector(`.tab-btn[data-page="${target}"]`);
+    if (activeButton) activeButton.classList.add('active');
     document.getElementById('page-' + target).classList.add('active');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+}
+
+tabBtns.forEach(btn => {
+  btn.addEventListener('click', () => showPage(btn.dataset.page));
 });
 
 // ===================================================================
@@ -1289,7 +1406,7 @@ function renderHome() {
   const lmp = new Date(state.lmpDate);
   const edd = getEDD(state.lmpDate);
   const weddingDate = new Date(state.weddingDate);
-  const birthDate = state.babyBirthDate ? new Date(state.babyBirthDate) : null;
+  const birthDate = state.babyBirthDate ? parseLocalDate(state.babyBirthDate) : null;
   const postpartumDays = birthDate ? Math.max(0, daysBetween(birthDate, today)) : null;
 
   // Countdown
@@ -1308,7 +1425,7 @@ function renderHome() {
 
   const trimester = wk.week < 13 ? '孕早期' : wk.week < 28 ? '孕中期' : '孕晚期';
   document.getElementById('week-sub').textContent = birthDate
-    ? `产后恢复期 · 出生于 ${formatDate(birthDate)}`
+    ? `${state.babySex === '男' ? '男宝宝' : state.babySex === '女' ? '女宝宝' : '宝宝'} · ${formatDate(birthDate)} ${state.babyBirthTime}出生`
     : `${trimester} · 预产期 ${formatDate(edd)}`;
 
   // Baby size
@@ -1324,12 +1441,14 @@ function renderHome() {
   const pct = birthDate
     ? Math.min(100, Math.round((postpartumDays / 42) * 100))
     : Math.min(100, Math.max(0, Math.round((wk.totalDays / 280) * 100)));
-  document.getElementById('progress-title').textContent = birthDate ? '产后6周恢复期' : '孕期进度';
+  document.getElementById('progress-title').textContent = birthDate ? '产后6周时间进度（不代表恢复程度）' : '孕期进度';
   document.getElementById('progress-pct').textContent = pct + '%';
   document.getElementById('progress-fill').style.width = pct + '%';
 
   const priorities = birthDate
-    ? ['每次睡眠都仰卧，使用平坦坚实的独立睡眠表面', '记录喂养、尿便和体重变化，异常及时联系儿科', '关注妈妈出血、伤口、发热与情绪危险信号']
+    ? postpartumDays < 28
+      ? ['每次睡眠都仰卧，使用平坦坚实的独立睡眠表面', '按需喂养，记录尿便和体重，按医嘱安排新生儿随访', '关注妈妈出血、发热、伤口与情绪；宝宝不足3个月发热及时就医']
+      : ['按当地计划安排宝宝体检和疫苗，记录喂养与生长变化', '保持安全睡眠，清醒时在成人看护下进行趴玩', '按医嘱完成产后复查，关注妈妈身体和情绪恢复']
     : wk.week < 28
     ? ['按医嘱完成 24-28 周糖耐量检查', '开始规律关注胎动，建立每日观察习惯', '确认分娩医院、月嫂或主要照护支持']
     : wk.week < 36
@@ -1350,11 +1469,48 @@ function renderTimeline() {
   const container = document.getElementById('timeline-container');
   const wk = getWeekDay(state.lmpDate, new Date());
   const postpartumDays = state.babyBirthDate
-    ? Math.max(0, daysBetween(new Date(state.babyBirthDate), new Date()))
+    ? Math.max(0, daysBetween(parseLocalDate(state.babyBirthDate), new Date()))
     : null;
+  if (postpartumDays !== null) {
+    const birthDate = parseLocalDate(state.babyBirthDate);
+    const dateForDay = day => {
+      const date = new Date(birthDate);
+      date.setDate(date.getDate() + day);
+      return formatDate(date);
+    };
+    const sourceLinks = keys => keys.map(key => {
+      const source = CARE_SOURCES[key];
+      return `<a href="${source.url}" target="_blank" rel="noopener noreferrer">${source.label} ↗</a>`;
+    }).join('');
+    container.className = '';
+    container.innerHTML = `
+      <h2 class="plan-heading">分阶段照护</h2>
+      <p class="plan-note">按出生日期计算，日龄以日历日期为准；未完成的检查请联系医生补约。</p>
+      ${CARE_STAGES.map(stage => {
+        const current = postpartumDays >= stage.start && postpartumDays <= stage.end;
+        return `<details class="plan-stage ${current ? 'current' : ''}" ${current ? 'open' : ''}>
+          <summary>${stage.title}<span>${current ? '当前阶段 · ' : ''}${dateForDay(stage.start)} 至 ${dateForDay(stage.end)}</span></summary>
+          <div class="plan-body">
+            <h4>宝宝</h4><ul>${stage.baby.map(item => `<li>${item}</li>`).join('')}</ul>
+            <h4>妈妈与家庭</h4><ul>${stage.mother.map(item => `<li>${item}</li>`).join('')}</ul>
+          </div>
+        </details>`;
+      }).join('')}
+      <h2 class="plan-heading">日常照护专题</h2>
+      <p class="plan-note">护理与就医建议应结合宝宝和妈妈的实际情况。</p>
+      ${CARE_TOPICS.map(topic => `<details class="plan-topic">
+        <summary>${topic.title}</summary>
+        <div class="plan-body"><ul>${topic.points.map(item => `<li>${item}</li>`).join('')}</ul>
+          <div class="plan-sources">资料来源：${sourceLinks(topic.sources)}</div>
+        </div>
+      </details>`).join('')}`;
+    return;
+  }
+  container.className = 'timeline';
   const phaseWeek = postpartumDays === null ? wk.week : 43 + Math.floor(postpartumDays / 7);
 
   container.innerHTML = TIMELINE_DATA.map((item, idx) => {
+    if (postpartumDays !== null && item.startWeek < 43) return '';
     const isPast = phaseWeek > item.endWeek;
     const isCurrent = phaseWeek >= item.startWeek && phaseWeek <= item.endWeek;
     const statusClass = isCurrent ? 'current' : isPast ? 'past' : '';
@@ -1433,7 +1589,8 @@ function closeWeddingMemory() {
 // ===================================================================
 function renderChecklist() {
   const container = document.getElementById('checklist-container');
-  container.innerHTML = CHECKLIST_DATA.map(group => {
+  const groups = state.babyBirthDate ? CHECKLIST_DATA.filter(group => group.id === 'postpartum' || group.id === 'newborn') : CHECKLIST_DATA;
+  container.innerHTML = groups.map(group => {
     const doneCount = group.items.filter(it => state.checklist[it.id]).length;
     const total = group.items.length;
     const pct = total ? Math.round((doneCount / total) * 100) : 0;
@@ -1477,7 +1634,7 @@ function toggleCheck(itemId) {
 // ===================================================================
 // 12. RENDER: KNOWLEDGE CARDS
 // ===================================================================
-let currentFilter = 'all';
+let currentFilter = 'newborn';
 
 function renderKnowledge() {
   // Filter bar
@@ -1555,6 +1712,66 @@ function toggleBag(itemId) {
   saveState();
   renderBag();
 }
+
+function renderCareRecords() {
+  const list = document.getElementById('care-list');
+  list.replaceChildren();
+  const records = Object.entries(state.careRecords || {}).sort((first, second) =>
+    second[1].time.localeCompare(first[1].time));
+  if (!records.length) {
+    const empty = document.createElement('p');
+    empty.className = 'care-empty';
+    empty.textContent = '暂无记录';
+    list.appendChild(empty);
+    return;
+  }
+  records.forEach(([id, record]) => {
+    const row = document.createElement('div');
+    row.className = 'care-entry';
+    const content = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = record.type;
+    const time = document.createElement('p');
+    time.textContent = record.time.replace('T', ' ');
+    const note = document.createElement('p');
+    note.textContent = record.note;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.className = 'care-delete';
+    remove.textContent = '删除';
+    remove.setAttribute('aria-label', `删除${record.type}记录`);
+    remove.addEventListener('click', () => {
+      if (!confirm('确定删除这条照护记录吗？')) return;
+      delete state.careRecords[id];
+      saveState();
+      renderCareRecords();
+    });
+    content.append(title, time, note);
+    row.append(content, remove);
+    list.appendChild(row);
+  });
+}
+
+function setCareTimeNow() {
+  const now = new Date();
+  const localTime = new Date(now.getTime() - now.getTimezoneOffset() * 60000);
+  document.getElementById('care-time').value = localTime.toISOString().slice(0, 16);
+}
+
+document.getElementById('care-form').addEventListener('submit', event => {
+  event.preventDefault();
+  const type = document.getElementById('care-type').value;
+  const time = document.getElementById('care-time').value;
+  const note = document.getElementById('care-note').value.trim();
+  if (!time || !note) return;
+  if (!state.careRecords) state.careRecords = {};
+  const id = `record_${Date.now()}_${Math.random().toString(36).slice(2, 10)}`;
+  state.careRecords[id] = { type, time, note };
+  saveState();
+  document.getElementById('care-note').value = '';
+  setCareTimeNow();
+  renderCareRecords();
+});
 
 // ===================================================================
 // 14. BUDGET DATA & RENDER
@@ -1940,6 +2157,8 @@ function openSettings() {
   document.getElementById('input-lmp').value = state.lmpDate;
   document.getElementById('input-wedding').value = state.weddingDate;
   document.getElementById('input-birth').value = state.babyBirthDate || '';
+  document.getElementById('input-birth-time').value = state.babyBirthTime || '';
+  document.getElementById('input-baby-sex').value = state.babySex || '未填写';
   document.getElementById('settings-modal').classList.add('active');
 }
 
@@ -1951,9 +2170,12 @@ function saveSettings() {
   const newLmp = document.getElementById('input-lmp').value;
   const newWedding = document.getElementById('input-wedding').value;
   const newBirth = document.getElementById('input-birth').value;
+  const newBirthTime = document.getElementById('input-birth-time').value;
   if (newLmp) state.lmpDate = newLmp;
   if (newWedding) state.weddingDate = newWedding;
-  state.babyBirthDate = newBirth;
+  if (newBirth) state.babyBirthDate = newBirth;
+  if (newBirthTime) state.babyBirthTime = newBirthTime;
+  state.babySex = document.getElementById('input-baby-sex').value;
   saveState();
   renderAll();
   closeSettings();
@@ -1987,8 +2209,10 @@ function renderAll() {
   renderKnowledge();
   renderBag();
   renderBudget();
+  renderCareRecords();
 }
 
+setCareTimeNow();
 renderAll();
 initSync();
 
